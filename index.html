@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TihoAi">
+<title>TihoAi — Новогодний релиз 2027</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { min-height: 100dvh; background: radial-gradient(circle at top, #0f3443 0%, #06151c 55%, #030a0e 100%); color: #f0faff; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-x: hidden; padding: 24px 16px; }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .garland { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-around; padding: 8px 12px; z-index: 5; pointer-events: none; }
+  .bulb { width: 11px; height: 11px; border-radius: 50%; animation: blink 1.3s infinite alternate; }
+  @keyframes blink { 0% { opacity: 0.25; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.25); } }
+  .card { position: relative; z-index: 3; max-width: 480px; width: 100%; background: rgba(12, 34, 44, 0.72); border: 1px solid rgba(0, 255, 170, 0.35); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 35px rgba(0, 255, 170, 0.15); backdrop-filter: blur(22px); border-radius: 32px; padding: 36px 28px; text-align: center; }
+  .badge { display: inline-block; background: rgba(255, 51, 102, 0.18); border: 1px solid rgba(255, 51, 102, 0.5); color: #ff6b8b; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 99px; margin-bottom: 16px; }
+  h1 { font-size: 38px; font-weight: 900; background: linear-gradient(90deg, #00ffaa, #00e5ff, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+  .desc { font-size: 15px; line-height: 1.55; color: #b8dce8; margin-bottom: 26px; }
+  .btns { display: flex; flex-direction: column; gap: 14px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 22px; border-radius: 20px; font-size: 16px; font-weight: 800; text-decoration: none; cursor: pointer; border: none; transition: transform 0.2s, box-shadow 0.2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-android { background: linear-gradient(135deg, #00ffaa, #00d4ff); color: #041318; box-shadow: 0 8px 25px rgba(0, 255, 170, 0.35); }
+  .btn-iphone { background: rgba(255, 255, 255, 0.08); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2); }
+  .btn-iphone:hover { border-color: #00ffaa; }
+  .footer { margin-top: 24px; font-size: 12px; color: #6fa0b2; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(2, 8, 12, 0.8); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+  .modal-bg.show { display: flex; }
+  .modal { background: #0b222c; border: 1px solid rgba(0, 255, 170, 0.4); border-radius: 28px; padding: 26px; max-width: 400px; width: 100%; text-align: left; }
+  .modal h3 { font-size: 20px; color: #00ffaa; margin-bottom: 14px; text-align: center; }
+  .step { display: flex; align-items: flex-start; gap: 12px; background: rgba(255, 255, 255, 0.05); padding: 12px 14px; border-radius: 16px; margin-bottom: 10px; font-size: 14px; line-height: 1.45; }
+  .num { background: #ff3366; color: #fff; font-weight: 800; min-width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .close-btn { width: 100%; margin-top: 10px; padding: 13px; border-radius: 16px; border: none; background: #00ffaa; color: #041318; font-weight: 800; font-size: 15px; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="garland" id="garland"></div>
+
+<div class="card">
+  <div class="badge">🎄 НОВОГОДНИЙ РЕЛИЗ 2027 ❄️</div>
+  <h1>⚡ TihoAi</h1>
+  <p class="desc">Твой персональный ИИ-помощник с живым поиском, распознаванием фото и умными ответами. Устанавливай на смартфон за 10 секунд!</p>
+  <div class="btns">
+    <a href="TihoAi.apk" download="TihoAi.apk" class="btn btn-android">🤖 Скачать для Android (.apk)</a>
+    <button class="btn btn-iphone" onclick="document.getElementById('iosModal').classList.add('show')">🍎 Установить на iPhone</button>
+  </div>
+  <div class="footer">Создатель и разработчик: <b>Романов Тихон</b></div>
+</div>
+
+<div class="modal-bg" id="iosModal" onclick="if(event.target===this) this.classList.remove('show')">
+  <div class="modal">
+    <h3>🍎 Установка TihoAi на iPhone</h3>
+    <div class="step"><div class="num">1</div><div>Открой эту страницу в браузере <b>Safari</b> на своём iPhone.</div></div>
+    <div class="step"><div class="num">2</div><div>Нажми кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх) на нижней панели.</div></div>
+    <div class="step"><div class="num">3</div><div>Пролистай вниз и выбери пункт <b>«На экран „Домой“»</b>.</div></div>
+    <div class="step"><div class="num">4</div><div>Нажми <b>«Добавить»</b> в правом верхнем углу — иконка <b>TihoAi</b> появится на рабочем столе!</div></div>
+    <button class="close-btn" onclick="document.getElementById('iosModal').classList.remove('show')">Понятно, спасибо!</button>
+  </div>
+</div>
+
+<script>
+  const g = document.getElementById('garland');
+  const cols = ['#ff3366', '#00ffaa', '#ffd700', '#00e5ff', '#ff66ff'];
+  for(let i = 0; i < 32; i++) {
+    const b = document.createElement('div');
+    b.className = 'bulb';
+    b.style.background = cols[i % cols.length];
+    b.style.boxShadow = `0 0 12px ${cols[i % cols.length]}`;
+    b.style.animationDelay = (i * 0.14) + 's';
+    g.appendChild(b);
+  }
+  const cv = document.getElementById('snow'), ctx = cv.getContext('2d');
+  let W, H, flakes = [];
+  function resize() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  window.onresize = resize; resize();
+  for(let i = 0; i < 95; i++) { flakes.push({ x: Math.random()*W, y: Math.random()*H, r: Math.random()*3+1.5, s: Math.random()*1.4+0.5, d: Math.random()*2 }); }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.beginPath();
+    for(let f of flakes) {
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      f.y += f.s; f.x += Math.sin(f.d) * 0.6; f.d += 0.02;
+      if(f.y > H) { f.y = -5; f.x = Math.random()*W; }
+    }
+    ctx.fill();
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>
+</body>
+</html>
