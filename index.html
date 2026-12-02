@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -47,7 +47,7 @@
   <h1>TihoAi</h1>
   <p class="desc">Умный ИИ-помощник с живым поиском, распознаванием фото и неоновым дизайном. Выбирай свою платформу:</p>
   <div class="btns">
-    <a id="winBtn" href="#" class="btn btn-win">💻 Скачать для Windows (.exe)</a>
+    <a href="https://github.com/t829803-droid/tihoai/releases/download/v1.0/TihoAi.exe" class="btn btn-win">💻 Скачать для Windows (.exe)</a>
     <a href="TihoAi.apk" download="TihoAi.apk" class="btn btn-android">🤖 Скачать для Android (.apk)</a>
     <button class="btn btn-iphone" onclick="document.getElementById('iosModal').classList.add('show')">🍎 Установить на iPhone</button>
   </div>
@@ -66,7 +66,6 @@
 </div>
 
 <script>
-  document.getElementById('winBtn').href = "https://" + "github.com" + "/t829803-droid/tihoai/releases/download/v1.0/TihoAi.exe";
   const g = document.getElementById('garland'), cols = ['#ff3366', '#00ffaa', '#ffd700', '#00e5ff', '#ff66ff'];
   for(let i = 0; i < 32; i++) {
     const b = document.createElement('div'); b.className = 'bulb';
