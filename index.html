@@ -27,14 +27,8 @@
   .btn-win { background: linear-gradient(135deg, #7000ff, #00d4ff); color: #ffffff; box-shadow: 0 8px 25px rgba(0, 212, 255, 0.35); }
   .btn-android { background: linear-gradient(135deg, #00ffaa, #00d4ff); color: #041318; box-shadow: 0 8px 25px rgba(0, 255, 170, 0.3); }
   .btn-iphone { background: rgba(255, 255, 255, 0.08); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); }
+  .btn-iphone:hover { border-color: #00ffaa; }
   .footer { margin-top: 22px; font-size: 12px; color: #6fa0b2; }
-  .modal-bg { position: fixed; inset: 0; background: rgba(2, 8, 12, 0.8); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
-  .modal-bg.show { display: flex; }
-  .modal { background: #0b222c; border: 1px solid rgba(0, 255, 170, 0.4); border-radius: 28px; padding: 26px; max-width: 400px; width: 100%; text-align: left; }
-  .modal h3 { font-size: 20px; color: #00ffaa; margin-bottom: 14px; text-align: center; }
-  .step { display: flex; align-items: flex-start; gap: 12px; background: rgba(255, 255, 255, 0.05); padding: 12px 14px; border-radius: 16px; margin-bottom: 10px; font-size: 14px; line-height: 1.45; }
-  .num { background: #ff3366; color: #fff; font-weight: 800; min-width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; }
-  .close-btn { width: 100%; margin-top: 10px; padding: 13px; border-radius: 16px; border: none; background: #00ffaa; color: #041318; font-weight: 800; font-size: 15px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -49,20 +43,9 @@
   <div class="btns">
     <button onclick="dlWin()" class="btn btn-win">💻 Скачать для Windows (.exe)</button>
     <a href="TihoAi.apk" download="TihoAi.apk" class="btn btn-android">🤖 Скачать для Android (.apk)</a>
-    <button class="btn btn-iphone" onclick="document.getElementById('iosModal').classList.add('show')">🍎 Установить на iPhone</button>
+    <a href="iphone.html" class="btn btn-iphone">🍎 Открыть на iPhone</a>
   </div>
   <div class="footer">Создатель и разработчик: <b>Романов Тихон</b></div>
-</div>
-
-<div class="modal-bg" id="iosModal" onclick="if(event.target===this) this.classList.remove('show')">
-  <div class="modal">
-    <h3>🍎 Установка TihoAi на iPhone</h3>
-    <div class="step"><div class="num">1</div><div>Открой веб-версию в браузере <b>Safari</b> на iPhone.</div></div>
-    <div class="step"><div class="num">2</div><div>Нажми кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх) снизу.</div></div>
-    <div class="step"><div class="num">3</div><div>Выбери пункт <b>«На экран „Домой“»</b>.</div></div>
-    <div class="step"><div class="num">4</div><div>Нажми <b>«Добавить»</b> — логотип <b>TihoAi</b> появится на рабочем столе!</div></div>
-    <button class="close-btn" onclick="document.getElementById('iosModal').classList.remove('show')">Понятно, спасибо!</button>
-  </div>
 </div>
 
 <script>
