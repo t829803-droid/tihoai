@@ -6,7 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TihoAi">
-<title>TihoAi — Новогодний релиз 2027</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<title>TihoAi — Официальный сайт</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; }
   body { min-height: 100dvh; background: radial-gradient(circle at top, #0f3443 0%, #06151c 55%, #030a0e 100%); color: #f0faff; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-x: hidden; padding: 24px 16px; }
@@ -14,17 +16,19 @@
   .garland { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-around; padding: 8px 12px; z-index: 5; pointer-events: none; }
   .bulb { width: 11px; height: 11px; border-radius: 50%; animation: blink 1.3s infinite alternate; }
   @keyframes blink { 0% { opacity: 0.25; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.25); } }
-  .card { position: relative; z-index: 3; max-width: 480px; width: 100%; background: rgba(12, 34, 44, 0.72); border: 1px solid rgba(0, 255, 170, 0.35); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 35px rgba(0, 255, 170, 0.15); backdrop-filter: blur(22px); border-radius: 32px; padding: 36px 28px; text-align: center; }
-  .badge { display: inline-block; background: rgba(255, 51, 102, 0.18); border: 1px solid rgba(255, 51, 102, 0.5); color: #ff6b8b; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 99px; margin-bottom: 16px; }
-  h1 { font-size: 38px; font-weight: 900; background: linear-gradient(90deg, #00ffaa, #00e5ff, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
-  .desc { font-size: 15px; line-height: 1.55; color: #b8dce8; margin-bottom: 26px; }
-  .btns { display: flex; flex-direction: column; gap: 14px; }
-  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 22px; border-radius: 20px; font-size: 16px; font-weight: 800; text-decoration: none; cursor: pointer; border: none; transition: transform 0.2s, box-shadow 0.2s; }
+  .card { position: relative; z-index: 3; max-width: 480px; width: 100%; background: rgba(12, 34, 44, 0.75); border: 1px solid rgba(0, 255, 170, 0.35); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(0, 255, 170, 0.18); backdrop-filter: blur(22px); border-radius: 32px; padding: 32px 26px; text-align: center; }
+  .logo-img { width: 108px; height: 108px; border-radius: 26px; margin: 0 auto 14px; display: block; box-shadow: 0 0 28px rgba(0, 229, 255, 0.45); border: 1px solid rgba(0, 255, 170, 0.4); }
+  .badge { display: inline-block; background: rgba(255, 51, 102, 0.18); border: 1px solid rgba(255, 51, 102, 0.5); color: #ff6b8b; font-size: 11px; font-weight: 700; padding: 5px 13px; border-radius: 99px; margin-bottom: 12px; }
+  h1 { font-size: 36px; font-weight: 900; background: linear-gradient(90deg, #00ffaa, #00e5ff, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .desc { font-size: 14px; line-height: 1.55; color: #b8dce8; margin-bottom: 22px; }
+  .btns { display: flex; flex-direction: column; gap: 12px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 20px; border-radius: 18px; font-size: 15px; font-weight: 800; text-decoration: none; cursor: pointer; border: none; transition: transform 0.2s, box-shadow 0.2s; }
   .btn:hover { transform: translateY(-2px); }
-  .btn-android { background: linear-gradient(135deg, #00ffaa, #00d4ff); color: #041318; box-shadow: 0 8px 25px rgba(0, 255, 170, 0.35); }
-  .btn-iphone { background: rgba(255, 255, 255, 0.08); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2); }
+  .btn-win { background: linear-gradient(135deg, #7000ff, #00d4ff); color: #ffffff; box-shadow: 0 8px 25px rgba(0, 212, 255, 0.35); }
+  .btn-android { background: linear-gradient(135deg, #00ffaa, #00d4ff); color: #041318; box-shadow: 0 8px 25px rgba(0, 255, 170, 0.3); }
+  .btn-iphone { background: rgba(255, 255, 255, 0.08); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); }
   .btn-iphone:hover { border-color: #00ffaa; }
-  .footer { margin-top: 24px; font-size: 12px; color: #6fa0b2; }
+  .footer { margin-top: 22px; font-size: 12px; color: #6fa0b2; }
   .modal-bg { position: fixed; inset: 0; background: rgba(2, 8, 12, 0.8); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
   .modal-bg.show { display: flex; }
   .modal { background: #0b222c; border: 1px solid rgba(0, 255, 170, 0.4); border-radius: 28px; padding: 26px; max-width: 400px; width: 100%; text-align: left; }
@@ -39,10 +43,12 @@
 <div class="garland" id="garland"></div>
 
 <div class="card">
+  <img src="logo.png" alt="TihoAi" class="logo-img">
   <div class="badge">🎄 НОВОГОДНИЙ РЕЛИЗ 2027 ❄️</div>
-  <h1>⚡ TihoAi</h1>
-  <p class="desc">Твой персональный ИИ-помощник с живым поиском, распознаванием фото и умными ответами. Устанавливай на смартфон за 10 секунд!</p>
+  <h1>TihoAi</h1>
+  <p class="desc">Умный ИИ-помощник с живым поиском, распознаванием фото и неоновым дизайном. Выбирай свою платформу:</p>
   <div class="btns">
+    <a href="https://://github.com" class="btn btn-win">💻 Скачать для Windows (.exe)</a>
     <a href="TihoAi.apk" download="TihoAi.apk" class="btn btn-android">🤖 Скачать для Android (.apk)</a>
     <button class="btn btn-iphone" onclick="document.getElementById('iosModal').classList.add('show')">🍎 Установить на iPhone</button>
   </div>
@@ -52,10 +58,10 @@
 <div class="modal-bg" id="iosModal" onclick="if(event.target===this) this.classList.remove('show')">
   <div class="modal">
     <h3>🍎 Установка TihoAi на iPhone</h3>
-    <div class="step"><div class="num">1</div><div>Открой эту страницу в браузере <b>Safari</b> на своём iPhone.</div></div>
-    <div class="step"><div class="num">2</div><div>Нажми кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх) на нижней панели.</div></div>
-    <div class="step"><div class="num">3</div><div>Пролистай вниз и выбери пункт <b>«На экран „Домой“»</b>.</div></div>
-    <div class="step"><div class="num">4</div><div>Нажми <b>«Добавить»</b> в правом верхнем углу — иконка <b>TihoAi</b> появится на рабочем столе!</div></div>
+    <div class="step"><div class="num">1</div><div>Открой веб-версию в браузере <b>Safari</b> на iPhone.</div></div>
+    <div class="step"><div class="num">2</div><div>Нажми кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх) снизу.</div></div>
+    <div class="step"><div class="num">3</div><div>Выбери пункт <b>«На экран „Домой“»</b>.</div></div>
+    <div class="step"><div class="num">4</div><div>Нажми <b>«Добавить»</b> — логотип <b>TihoAi</b> появится на рабочем столе!</div></div>
     <button class="close-btn" onclick="document.getElementById('iosModal').classList.remove('show')">Понятно, спасибо!</button>
   </div>
 </div>
