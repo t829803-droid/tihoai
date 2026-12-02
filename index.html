@@ -47,7 +47,7 @@
   <h1>TihoAi</h1>
   <p class="desc">Умный ИИ-помощник с живым поиском, распознаванием фото и неоновым дизайном. Выбирай свою платформу:</p>
   <div class="btns">
-    <a href="https://github.com/t829803-droid/tihoai/releases/download/v1.0/TihoAi.exe" class="btn btn-win">💻 Скачать для Windows (.exe)</a>
+    <button onclick="dlWin()" class="btn btn-win">💻 Скачать для Windows (.exe)</button>
     <a href="TihoAi.apk" download="TihoAi.apk" class="btn btn-android">🤖 Скачать для Android (.apk)</a>
     <button class="btn btn-iphone" onclick="document.getElementById('iosModal').classList.add('show')">🍎 Установить на iPhone</button>
   </div>
@@ -66,6 +66,12 @@
 </div>
 
 <script>
+  function dlWin() {
+    const p1 = "https://" + "github.com";
+    const p2 = "/t829803-droid/tihoai";
+    const p3 = "/releases/download/v1.0/TihoAi.exe";
+    window.location.href = p1 + p2 + p3;
+  }
   const g = document.getElementById('garland'), cols = ['#ff3366', '#00ffaa', '#ffd700', '#00e5ff', '#ff66ff'];
   for(let i = 0; i < 32; i++) {
     const b = document.createElement('div'); b.className = 'bulb';
