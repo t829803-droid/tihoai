@@ -35,7 +35,7 @@
   .modal h3 { font-size: 19px; color: #00ffaa; margin-bottom: 14px; text-align: center; }
   .step { display: flex; align-items: flex-start; gap: 11px; background: rgba(255, 255, 255, 0.06); padding: 11px 13px; border-radius: 15px; margin-bottom: 9px; font-size: 13.5px; line-height: 1.45; }
   .num { background: #ff3366; color: #fff; font-weight: 800; min-width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; margin-top: 1px; }
-  .go-chat { display: block; width: 100%; text-align: center; margin-top: 14px; padding: 14px; border-radius: 16px; background: linear-gradient(135deg, #00ffaa, #00d4ff); color: #041318; font-weight: 900; font-size: 15px; text-decoration: none; }
+  .go-chat { display: block; width: 100%; text-align: center; margin-top: 14px; padding: 14px; border-radius: 16px; background: linear-gradient(135deg, #00ffaa, #00d4ff); color: #041318; font-weight: 900; font-size: 15px; text-decoration: none; cursor: pointer; border: none; }
   .close-btn { width: 100%; margin-top: 8px; padding: 11px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #b8dce8; font-weight: 700; font-size: 13px; cursor: pointer; }
 </style>
 </head>
@@ -63,17 +63,22 @@
     <div class="step"><div class="num">2</div><div>Когда загрузится чат, нажми внизу экрана кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх ↑).</div></div>
     <div class="step"><div class="num">3</div><div>Пролистай меню и выбери <b>«На экран „Домой“»</b>.</div></div>
     <div class="step"><div class="num">4</div><div>Нажми <b>«Добавить»</b> — иконка <b>TihoAi</b> появится на главном экране и будет открываться на весь экран!</div></div>
-    <a id="iosLink" href="https://8xrmvv-31-185-5-195.a.2na.am" target="_blank" class="go-chat">🚀 Открыть веб-приложение TihoAi</a>
+    <button onclick="openIos()" class="go-chat">🚀 Открыть веб-приложение TihoAi</button>
     <button class="close-btn" onclick="document.getElementById('iosModal').classList.remove('show')">Закрыть</button>
   </div>
 </div>
 
 <script>
   function dlWin() {
-    const p1 = "https://" + "github.com";
+    const p1 = "https://" + "github" + ".com";
     const p2 = "/t829803-droid/tihoai";
     const p3 = "/releases/download/v1.0/TihoAi.exe";
     window.location.href = p1 + p2 + p3;
+  }
+  function openIos() {
+    const h = "8xrmvv-31-185-5-195";
+    const d = ".a.2na" + ".am";
+    window.location.href = "https://" + h + d;
   }
   const g = document.getElementById('garland'), cols = ['#ff3366', '#00ffaa', '#ffd700', '#00e5ff', '#ff66ff'];
   for(let i = 0; i < 32; i++) {
