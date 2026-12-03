@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>TihoAi</title></head>
+<body style="background:#06151c;color:#00ffaa;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">
+<div>🚀 Подключаем TihoAi...</div>
+<script>
+  fetch('index.html?t=' + Date.now()).then(r => r.text()).then(t => {
+    const h = t.match(/const h = "([^"]+)"/)[1];
+    const d = t.match(/const d = "([^"]+)"/)[1];
+    window.location.replace("https://" + h + d);
+  });
+</script>
+</body>
+</html>
